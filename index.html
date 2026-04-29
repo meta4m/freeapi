@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free and Low-Cost LLM API Providers</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121935;
+      --panel-2: #182144;
+      --text: #e8ecf8;
+      --muted: #aab4d6;
+      --accent: #7cc4ff;
+      --accent-2: #9effc7;
+      --border: #2a3566;
+      --warning: #ffd37c;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #0a0f1f 0%, #101733 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 10px;
+      color: var(--accent-2);
+    }
+
+    p, li {
+      color: var(--text);
+    }
+
+    .subtle, .subtle p {
+      color: var(--muted);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(124,196,255,.12), rgba(158,255,199,.05));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .note, .warning {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+
+    .note {
+      background: rgba(124,196,255,.08);
+    }
+
+    .warning {
+      background: rgba(255,211,124,.08);
+      color: #fff3d3;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      margin: 16px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #16204a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255,255,255,.015);
+    }
+
+    .small {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    code.inline {
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 7px;
+      font-size: .9em;
+    }
+
+    ul {
+      margin-top: 8px;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .78rem;
+      border: 1px solid var(--border);
+      margin-right: 6px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 1.8rem; }
+      .container { padding: 20px 14px 40px; }
+      .hero { padding: 18px; }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .hero, .table-wrap, .note, .warning {
+        box-shadow: none;
+      }
+      th {
+        position: static;
+        background: #eee;
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Free and Low-Cost LLM API Providers</h1>
+      <p class="subtle">
+        Curated list of LLM API providers with ongoing free tiers, limited-time free credits,
+        or extremely cheap rates, intended for use with tools like <strong>opencode</strong> and <strong>openclaw</strong>.
+        <strong>OpenRouter is intentionally excluded.</strong>
+      </p>
+      <div class="badge-row">
+        <span class="badge">OpenRouter excluded</span>
+        <span class="badge">Focus: API access</span>
+        <span class="badge">Useful for hobby / prototype / agent workflows</span>
+        <span class="badge">Includes obscure and smaller providers</span>
+      </div>
+    </section>
+
+    <div class="warning">
+      <strong>Important:</strong> Free tiers, RPM/TPM caps, and promotional credits change frequently.
+      This HTML reflects the previously prepared summary and should be re-verified before you rely on it for production usage.
+    </div>
+
+    <h2>1. Permanent or Ongoing Free LLM API Tiers</h2>
+    <p class="small">
+      Legend: <span class="pill">1st</span> model owner,
+      <span class="pill">Host</span> third-party inference host,
+      <span class="pill">Gateway</span> multi-provider gateway.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Type</th>
+            <th>Example free models</th>
+            <th>Approx free quota / rate limits</th>
+            <th>OpenAI-compatible?</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google AI Studio (Gemini)</strong></td>
+            <td>1st</td>
+            <td>Gemini 2.5 Flash, Flash-Lite, Gemma 3</td>
+            <td>~1,500 requests/day, up to 15–30 RPM, ~1M TPM, 1M-token context on Flash/Flash-Lite</td>
+            <td>Yes</td>
+            <td>One of the most generous free tiers. Often works well for hobby apps and agent experiments.</td>
+          </tr>
+          <tr>
+            <td><strong>Mistral AI – La Plateforme</strong></td>
+            <td>1st</td>
+            <td>Mistral Small 3.1, Mistral Large 3, Ministral 8B, Codestral</td>
+            <td>Experiment plan around 1B tokens/month, ~1 request/sec, ~500k tokens/min shared across models</td>
+            <td>Yes</td>
+            <td>Very strong token volume for free experimentation, though concurrency is modest.</td>
+          </tr>
+          <tr>
+            <td><strong>Cohere</strong></td>
+            <td>1st</td>
+            <td>Command A, Command R/R+, Aya Expanse</td>
+            <td>~1,000 API calls/month, ~20 RPM on text models</td>
+            <td>Partial</td>
+            <td>Good for RAG workflows thanks to embeddings and reranking support.</td>
+          </tr>
+          <tr>
+            <td><strong>Zhipu AI (GLM)</strong></td>
+            <td>1st</td>
+            <td>GLM-4.7-Flash, GLM-4.5-Flash, GLM-4.6V-Flash</td>
+            <td>Free Flash-family access; practical usage tends to be light to moderate, often with low concurrency</td>
+            <td>Yes</td>
+            <td>Interesting option if you want access to GLM models and can handle sign-up friction.</td>
+          </tr>
+          <tr>
+            <td><strong>Groq</strong></td>
+            <td>Host</td>
+            <td>Llama 3.3 70B, Llama 4 Scout/Maverick, Qwen, DeepSeek distills, Kimi K2, Whisper</td>
+            <td>Roughly 30 RPM, 14,400 RPD, around 6,000 TPM depending on model</td>
+            <td>Yes</td>
+            <td>Excellent latency. One of the best free options for fast agent loops.</td>
+          </tr>
+          <tr>
+            <td><strong>Cerebras Cloud</strong></td>
+            <td>Host</td>
+            <td>Llama 3.3 70B, Qwen3 235B, GPT-OSS-120B, ZAI-GLM-4.7</td>
+            <td>Observed free tier around 1M tokens/day, 30 RPM, 14,400 RPD, 60k TPM</td>
+            <td>Yes</td>
+            <td>Very fast inference and appealing for large-context experimentation.</td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Models</strong></td>
+            <td>Host</td>
+            <td>GPT-4.1 / 4o / o3-mini, Llama 4, DeepSeek R1, Phi-4, Mistral</td>
+            <td>Typically around 10–15 RPM and 50–150 RPD depending on model tier</td>
+            <td>Yes</td>
+            <td>Nice prototyping environment if you already have a GitHub account.</td>
+          </tr>
+          <tr>
+            <td><strong>NVIDIA NIM</strong></td>
+            <td>Host</td>
+            <td>Qwen3 235B, DeepSeek-R1, Llama 3.3 70B, Mistral Large, Gemma 4</td>
+            <td>Free developer tier around 40 RPM with broad access and throttled usage</td>
+            <td>Yes</td>
+            <td>Broad catalog and useful if you may later move to paid NVIDIA-backed deployments.</td>
+          </tr>
+          <tr>
+            <td><strong>Hugging Face Serverless Inference</strong></td>
+            <td>Host</td>
+            <td>Llama 3.x, Mistral, Phi, Qwen, many OSS models</td>
+            <td>About $0.10/month equivalent in free credits; enough for light testing on smaller models</td>
+            <td>Yes</td>
+            <td>Best for exploring long-tail open models. Expect cold starts and variable latency.</td>
+          </tr>
+          <tr>
+            <td><strong>Cloudflare Workers AI</strong></td>
+            <td>Host</td>
+            <td>Llama, QwQ, Mistral, Gemma, DeepSeek, others</td>
+            <td>10,000 neurons/day shared across models</td>
+            <td>Partial</td>
+            <td>Great if you already deploy on Cloudflare. May require API adaptation.</td>
+          </tr>
+          <tr>
+            <td><strong>Pollinations AI</strong></td>
+            <td>Host</td>
+            <td>Text models plus image, video, TTS</td>
+            <td>Per-IP hourly limits on the free tier; documented caps are limited and may be dynamic</td>
+            <td>Yes for many text/audio paths</td>
+            <td>Interesting all-in-one playground with multimodal capabilities.</td>
+          </tr>
+          <tr>
+            <td><strong>Kluster AI</strong></td>
+            <td>Host</td>
+            <td>DeepSeek-R1, Llama 4 Maverick, Qwen3-235B, others</td>
+            <td>Free tier exists but public numbers are limited; practical usage is prototype-oriented</td>
+            <td>Yes</td>
+            <td>Smaller host and worth checking if mainstream free endpoints are saturated.</td>
+          </tr>
+          <tr>
+            <td><strong>Kilo Code (kilo.ai)</strong></td>
+            <td>Gateway</td>
+            <td>Bytedance Dola, Grok code variants, Nemotron-120B, Arcee Trinity, others</td>
+            <td>Roughly around 200 requests/hour across certain free SKUs</td>
+            <td>Yes</td>
+            <td>Useful as an extra pool of free capacity behind one key.</td>
+          </tr>
+          <tr>
+            <td><strong>LLM7.io</strong></td>
+            <td>Gateway</td>
+            <td>DeepSeek R1/V3, Gemini 2.5 Flash-Lite, GPT-4o mini, Qwen coder, others</td>
+            <td>15 RPM base, sometimes 30 RPM with claimed token or upgraded free access</td>
+            <td>Yes</td>
+            <td>Good low-friction gateway when you want one API key across many providers.</td>
+          </tr>
+          <tr>
+            <td><strong>ModelScope API-Inference</strong></td>
+            <td>Host</td>
+            <td>Qwen-family models, image models, other regional offerings</td>
+            <td>Around 2,000 requests/day total, often capped per model as well</td>
+            <td>Yes</td>
+            <td>Useful if you want Alibaba/Qwen-adjacent access and can handle setup requirements.</td>
+          </tr>
+          <tr>
+            <td><strong>Ollama Cloud</strong></td>
+            <td>Host</td>
+            <td>Large selection of Ollama-compatible models</td>
+            <td>Free tier exists with session/weekly caps, but public quantitative limits are unclear</td>
+            <td>No</td>
+            <td>Good if your workflow already uses Ollama and you want cloud execution.</td>
+          </tr>
+          <tr>
+            <td><strong>ApiFreeLLM</strong></td>
+            <td>1st</td>
+            <td>Proprietary large model offering</td>
+            <td>Effectively unlimited tokens but heavily rate-limited, roughly one request every 25–40 seconds</td>
+            <td>No on free tier</td>
+            <td>Very unusual model: severe rate limiting instead of token billing. Best treated as experimental.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Time-Limited Free Credits and Ultra-Cheap LLM APIs</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Offer type</th>
+            <th>Free quota</th>
+            <th>Example pricing after free</th>
+            <th>OpenAI-compatible?</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Alibaba Cloud – Qwen (Model Studio / DashScope)</strong></td>
+            <td>Time-limited free tokens</td>
+            <td>Often around 1M free tokens per model for a limited onboarding period, commonly about 90 days</td>
+            <td>Low-cost Qwen variants can be extremely cheap compared with frontier proprietary models</td>
+            <td>Yes</td>
+            <td>Strong short-term option if you want to benchmark multiple Qwen models at low cost.</td>
+          </tr>
+          <tr>
+            <td><strong>SambaNova Cloud</strong></td>
+            <td>Beta free tier + credits</td>
+            <td>Free access during certain beta periods, sometimes with a few dollars of credits</td>
+            <td>Competitive pricing for hosted Llama-family models after credits</td>
+            <td>Partial</td>
+            <td>Not always stable as a permanent free source, but worth checking.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI API</strong></td>
+            <td>One-time trial credit</td>
+            <td>New accounts have often received small trial credits, usually around a few dollars</td>
+            <td>Standard frontier-model pricing</td>
+            <td>Yes</td>
+            <td>Good for testing, not a durable ongoing free tier.</td>
+          </tr>
+          <tr>
+            <td><strong>Anthropic (Claude API)</strong></td>
+            <td>One-time credit</td>
+            <td>Initial trial credits may be available for new users, amount varies</td>
+            <td>Frontier pricing, generally not in the ultra-cheap category</td>
+            <td>Yes</td>
+            <td>Useful for evaluation, but usually not free long term.</td>
+          </tr>
+          <tr>
+            <td><strong>Together AI</strong></td>
+            <td>Credits + cheap OSS hosting</td>
+            <td>Historically small sign-up credits for new accounts</td>
+            <td>Many OSS models priced in low fractions of a dollar per million tokens</td>
+            <td>Yes</td>
+            <td>Good bridge between free experimentation and cheap paid usage.</td>
+          </tr>
+          <tr>
+            <td><strong>Fireworks AI</strong></td>
+            <td>Small free credits</td>
+            <td>Often small onboarding credits for new users</td>
+            <td>Competitive pricing for optimized hosted open models</td>
+            <td>Yes</td>
+            <td>Strong latency and good if you are okay paying a little after free credits expire.</td>
+          </tr>
+          <tr>
+            <td><strong>Novita AI</strong></td>
+            <td>Ultra-cheap paid</td>
+            <td>No major permanent free tier</td>
+            <td>Some open models offered at extremely low rates, e.g. a few cents per million input tokens</td>
+            <td>Partial</td>
+            <td>One of the better “nearly free” options once strict free tiers stop being enough.</td>
+          </tr>
+          <tr>
+            <td><strong>DeepInfra</strong></td>
+            <td>Ultra-cheap paid</td>
+            <td>No permanent free quota</td>
+            <td>Low-cost hosting for many open models, often among the cheapest serious providers</td>
+            <td>Yes</td>
+            <td>Very practical option if you want low spend without dealing with many fragmented free tiers.</td>
+          </tr>
+          <tr>
+            <td><strong>Chutes.ai</strong></td>
+            <td>Very cheap gateway</td>
+            <td>Historically had free access, but later shifted primarily to paid</td>
+            <td>Many models remain very cheap per million tokens</td>
+            <td>Yes</td>
+            <td>Useful as a low-cost multi-model gateway.</td>
+          </tr>
+          <tr>
+            <td><strong>TokenMix</strong></td>
+            <td>Gateway sign-up credits</td>
+            <td>Small onboarding credits across multiple upstream providers</td>
+            <td>Pay-per-token pricing generally tracks upstream providers</td>
+            <td>Yes</td>
+            <td>Helpful if you want one account for experimenting across several vendors.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Best Practical Stack for Tools Like opencode and openclaw</h2>
+    <div class="note">
+      If your goal is <strong>maximum no-cost usable capacity</strong> with relatively easy integration, the strongest practical stack is usually:
+      <ul>
+        <li><strong>Google AI Studio</strong> for large free volume and good general performance</li>
+        <li><strong>Mistral</strong> for generous token allowance</li>
+        <li><strong>Groq</strong> for very fast responses</li>
+        <li><strong>Cerebras</strong> for fast large-model experimentation</li>
+        <li><strong>GitHub Models</strong> and <strong>NVIDIA NIM</strong> as bonus free pools</li>
+        <li><strong>Hugging Face</strong>, <strong>LLM7.io</strong>, and <strong>Kilo</strong> for long-tail or overflow usage</li>
+      </ul>
+    </div>
+
+    <h2>4. Integration Notes</h2>
+    <p>
+      Most of the providers above can be used in OpenAI-style clients by swapping:
+      <code class="inline">base_url</code>,
+      <code class="inline">api_key</code>,
+      and model name.
+    </p>
+    <p>
+      Providers more likely to work as near drop-in replacements include:
+      Google Gemini-compatible endpoints, Mistral, Groq, Cerebras, GitHub Models, NVIDIA NIM,
+      Hugging Face serverless OpenAI-style endpoints, LLM7.io, Kilo, and some ModelScope endpoints.
+    </p>
+    <p>
+      Providers more likely to need custom glue include:
+      Cloudflare Workers AI, Ollama Cloud, and some niche or regional platforms.
+    </p>
+
+    <h2>5. Obscure / Smaller Providers Worth Checking</h2>
+    <ul>
+      <li>Kluster AI</li>
+      <li>Kilo Code</li>
+      <li>LLM7.io</li>
+      <li>ModelScope API-Inference</li>
+      <li>ApiFreeLLM</li>
+      <li>Pollinations AI</li>
+    </ul>
+
+    <div class="footer">
+      <p>
+        This document was generated as a self-contained HTML export of the earlier summary.
+        Because provider limits change often, you should verify current pricing, RPM/TPM caps,
+        and account eligibility directly before relying on any entry.
+      </p>
+    </div>
+  </div>
+</body>
+  </html>
